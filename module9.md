@@ -1,35 +1,30 @@
-## EXP NO:11 C PROGRAM TO DISPLAY STACK ELEMENTS USING AN ARRAY.
-
-### Aim:
-To write a C program to display stack elements using an array.
-### Algorithm:
-1.	Include Necessary Header Files
-2.	Declare Global Variables
-3.	Define the Display Function
-4.	Main Function (or Other Relevant Code)
-5.	Initialize the stack and top as needed.
-6.	Perform stack operations (push, pop, etc.).
-7.	Use the display function to visualize the stack's contents
+## EXP NO:16 C PROGRAM TO SEARCH A GIVEN ELEMENT IN THE GIVEN LINKED LIST.
+1.	Initialize a temporary pointer (temp) to the head of the list.
+2.	Use a while loop to traverse the list until the end (temp == NULL) is reached.
+3.	Inside the loop, print the data of the current node.
+4.	Move to the next node by updating the temp pointer to point to the next node (temp = temp->next).
  
 ### Program:
 
 ```
 #include <stdio.h>
+#include <stdlib.h>
 
-#define MAX 100
+struct node {
+    int data;
+    struct node *next;
+    struct node *prev;
+};
 
-int stack[MAX];
-int top = -1;
+struct node *head = NULL;
 
 void display() {
-    if(top == -1) {
-        printf("Stack is empty\n");
-        return;
-    }
+    struct node *temp = head;
     
-    printf("Stack elements: ");
-    for(int i = 0; i <= top; i++) {
-        printf("%d\n", stack[i]);
+    printf("Doubly linked list: ");
+    while(temp != NULL) {
+        printf("%d ", temp->data);
+        temp = temp->next;
     }
     printf("\n");
 }
@@ -37,21 +32,72 @@ void display() {
 
 ### Output:
 
-![alt text](img/11.png)
+![alt text](img/18.png)
 
 ### Result:
-Thus, the program to display stack elements using an array is verified successfully.
- 
+Thus, the program to traverse a doubly linked list is verified successfully. 
 
-## EXP NO:12  PROGRAM TO PUSH THE GIVEN ELEMENT IN TO A STACK USING ARRAY.
+
+
+## EXP NO:19 C PROGRAM TO INSERT AN ELEMENT IN DOUBLY LINKED LIST
 ### Aim:
-To create a C program to push the given element in to a stack using array.
+To write a C program to insert an element in doubly linked list
+
 ### Algorithm:
-1.	Declare global variables for the stack size, top index, and the stack itself.
-2.	Define the push function to add a floating-point number to the stack.
-3.	Initialize the stack size, top index, and the stack itself.
-4.	Call the push function as needed.
+1.	Create a new node (newNode) and allocate memory for it.
+2.	Set the data of the new node to the provided value.
+3.	If the list is empty, set the new node as the head.
+4.	If the list is not empty, traverse the list to find the last node.
+5.	Set the new node's prev pointer to the last node and update the last node's next pointer to the new node.
  
 ### Program:
 
-Thus, the function that deletes an element from a queue implemented using an array is verified successfully.
+```
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node {
+    float data;
+    struct node *next;
+    struct node *prev;
+};
+
+struct node *head = NULL;
+
+static struct node* create_node(float data) {
+    struct node *newnode = (struct node *)malloc(sizeof(struct node));
+    newnode->data = data;
+    newnode->next = NULL;
+    newnode->prev = NULL;
+    return newnode;
+}
+void insert(float data) {
+    struct node *newnode = create_node(data);
+    if(head == NULL) {
+        head = newnode;
+        return;
+    }
+    struct node *temp = head;
+    while(temp->next != NULL) {
+        temp = temp->next;
+    }
+    temp->next = newnode;
+    newnode->prev = temp;
+}
+```
+
+### Output:
+
+![alt text](img/19.png)
+
+### Result:
+Thus, the program to insert an element in doubly linked list is verified successfully.
+
+
+
+
+## EXP NO:20 C FUNCTION TO DELETE A GIVEN ELEMENT IN THE GIVEN LINKED LIST
+
+### Aim:
+To write a C function that deletes a given element from a linked list.
+Thus, the function that deletes a given element from a linked list is verified successfully.
