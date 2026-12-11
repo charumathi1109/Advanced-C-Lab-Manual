@@ -2,7 +2,7 @@
 
 ### Aim:
 To write a C program to display stack elements using an array.
-### Algorithm:
+Algorithm:
 1.	Include Necessary Header Files
 2.	Declare Global Variables
 3.	Define the Display Function
@@ -13,45 +13,61 @@ To write a C program to display stack elements using an array.
  
 ### Program:
 
-```
-#include <stdio.h>
-
-#define MAX 100
-
-int stack[MAX];
-int top = -1;
-
-void display() {
-    if(top == -1) {
-        printf("Stack is empty\n");
-        return;
+```c
+float stack[100];
+int size=3,top=-1,i;
+void push (float data)
+{
+    if(top==size-1){
+        printf("stack is full\n");
     }
-    
-    printf("Stack elements: ");
-    for(int i = 0; i <= top; i++) {
-        printf("%d\n", stack[i]);
+    else{
+        top+=1;
+        stack[top]=data;
     }
-    printf("\n");
+}
+void display()
+{
+     for(i=top;i>=0;i--)
+    {
+        printf("%.2f ",stack[i]);
+    }
+    if(top==-1)
+    {
+        printf("stack is empty\n");
+    }
+}
+void pop ()
+{
+    if(top==-1)
+    {
+        printf("stack is empty");
+    }
+    else
+    {
+        top=top-1;
+    }
+}
+void peek()
+{
+       printf("%.2f ",stack[top]);
 }
 ```
 
 ### Output:
 
-![alt text](img/11.png)
+<img width="1172" height="963" alt="image" src="https://github.com/user-attachments/assets/573c270a-97e2-4dc9-845a-35f3ad313d1a" />
+
+
+
 
 ### Result:
 Thus, the program to display stack elements using an array is verified successfully.
  
+---
 
 ## EXP NO:12  PROGRAM TO PUSH THE GIVEN ELEMENT IN TO A STACK USING ARRAY.
 ### Aim:
 To create a C program to push the given element in to a stack using array.
 ### Algorithm:
 1.	Declare global variables for the stack size, top index, and the stack itself.
-2.	Define the push function to add a floating-point number to the stack.
-3.	Initialize the stack size, top index, and the stack itself.
-4.	Call the push function as needed.
- 
-### Program:
-
-Thus, the function that deletes an element from a queue implemented using an array is verified successfully.
